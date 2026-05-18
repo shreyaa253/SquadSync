@@ -1,0 +1,74 @@
+import os
+import django
+
+from channels.routing import ProtocolTypeRouter, URLRouter
+from django.core.asgi import get_asgi_application
+from channels.auth import AuthMiddlewareStack
+
+import users.routing
+
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'squadsync.settings')
+
+django.setup()
+
+application = ProtocolTypeRouter({
+
+    "http": get_asgi_application(),
+
+    "websocket": AuthMiddlewareStack(
+        URLRouter(
+            users.routing.websocket_urlpatterns
+        )
+    ),
+})
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# import os
+# from channels.routing import ProtocolTypeRouter, URLRouter
+# from django.core.asgi import get_asgi_application
+# import users.routing
+
+# os.environ.setdefault("DJANGO_SETTINGS_MODULE", "squadsync.settings")
+
+# application = ProtocolTypeRouter({
+
+#     "http": get_asgi_application(),
+
+#     "websocket": URLRouter(
+#         users.routing.websocket_urlpatterns
+#     ),
+
+# })
+
+# import os
+# import django
+# from channels.routing import ProtocolTypeRouter, URLRouter
+# from django.core.asgi import get_asgi_application
+# from channels.auth import AuthMiddlewareStack
+# import users.routing
+
+# os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'squadsync.settings')
+# django.setup()
+
+# application = ProtocolTypeRouter({
+#     "http": get_asgi_application(),
+
+#     "websocket": AuthMiddlewareStack(
+#         URLRouter(
+#             users.routing.websocket_urlpatterns
+#         )
+#     ),
+# })
